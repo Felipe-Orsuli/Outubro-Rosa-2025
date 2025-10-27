@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outubro Rosa - Prevenção e Diagnóstico Precoce</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        pink: {
+                            50: '#fdf2f8',
+                            100: '#fce7f3',
+                            200: '#fbcfe8',
+                            300: '#f9a8d4',
+                            400: '#f472b6',
+                            500: '#ec4899',
+                            600: '#db2777',
+                            700: '#be185d',
+                            800: '#9d174d',
+                            900: '#831843',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        .float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .gradient-pink {
+            background: linear-gradient(135deg, #f472b6 0%, #ec4899 50%, #db2777 100%);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #ec4899, #db2777);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        section {
+            opacity: 0;
+        }
+
+        section.visible {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        .ribbon {
+            width: 100px;
+            height: 100px;
+        }
+
+        @media (max-width: 640px) {
+            .ribbon {
+                width: 70px;
+                height: 70px;
+            }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        .dark ::-webkit-scrollbar-track {
+            background: #2d2d2d;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #ec4899;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #db2777;
+        }
+    </style>
+</head>
+
+<body class="bg-white dark:bg-gray-900 transition-colors duration-300">
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/95 dark:bg-gray-800/95 backdrop-blur-sm shadow-md transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <svg class="ribbon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M50 10 C30 10 20 20 20 35 C20 50 30 60 40 70 L50 80 L60 70 C70 60 80 50 80 35 C80 20 70 10 50 10 Z"
+                              fill="#ec4899" stroke="#db2777" stroke-width="2"/>
+                        <path d="M35 70 L30 95 L40 85 L50 90 L45 70" fill="#f472b6" stroke="#db2777" stroke-width="1"/>
+                        <path d="M65 70 L70 95 L60 85 L50 90 L55 70" fill="#f472b6" stroke="#db2777" stroke-width="1"/>
+                    </svg>
+                    <span class="text-xl sm:text-2xl font-bold text-pink-600 dark:text-pink-400">Outubro Rosa</span>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <a href="#home" class="text-gray-700 dark:text-gray-300 hover:text-pink-600 dark:hover:text-pink-400 transition-colors duration-200 font-medium">
+                        Início
+                    </a>
+                    <a href="#about" class="text-gray-700 dark:text-gray-300 hover:text-pink-600 dark:hover:text-pink-400 transition-colors duration-200 font-medium">
+                        Sobre
+                    </a>
+                    <a href="#prevention" class="text-gray-700 dark:text-gray-300 hover:text-pink-600 dark:hover:text-pink-400 transition-colors duration-200 font-medium">
+                        Prevenção
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="relative overflow-hidden gradient-pink py-20 sm:py-32">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-10 left-10 w-20 h-20 sm:w-32 sm:h-32 rounded-full bg-white float" style="animation-delay: 0s;"></div>
+            <div class="absolute top-40 right-20 w-16 h-16 sm:w-24 sm:h-24 rounded-full bg-white float" style="animation-delay: 1s;"></div>
+            <div class="absolute bottom-20 left-1/4 w-12 h-12 sm:w-20 sm:h-20 rounded-full bg-white float" style="animation-delay: 2s;"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <div class="flex justify-center mb-8 fade-in">
+                <svg class="w-32 h-32 sm:w-48 sm:h-48 float" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="ribbonGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#fce7f3;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#ffffff;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M100 20 C60 20 40 40 40 70 C40 100 60 120 80 140 L100 160 L120 140 C140 120 160 100 160 70 C160 40 140 20 100 20 Z"
+                          fill="url(#ribbonGradient)" stroke="white" stroke-width="4"/>
+                    <path d="M70 140 L60 190 L80 170 L100 180 L90 140" fill="white" stroke="white" stroke-width="2" opacity="0.9"/>
+                    <path d="M130 140 L140 190 L120 170 L100 180 L110 140" fill="white" stroke="white" stroke-width="2" opacity="0.9"/>
+                </svg>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-6 fade-in" style="animation-delay: 0.2s;">
+                Outubro Rosa
+            </h1>
+            <h2 class="text-xl sm:text-2xl md:text-3xl text-pink-50 mb-8 fade-in font-light" style="animation-delay: 0.4s;">
+                Prevenção e diagnóstico precoce do câncer de mama
+            </h2>
+            <p class="text-base sm:text-lg text-pink-50 max-w-2xl mx-auto fade-in" style="animation-delay: 0.6s;">
+                Um movimento internacional de conscientização para o controle do câncer de mama
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
+
+        <!-- About Section -->
+        <section id="about" class="mb-16 sm:mb-24">
+            <div class="bg-gradient-to-br from-pink-50 to-pink-100 dark:from-gray-800 dark:to-gray-700 rounded-3xl p-6 sm:p-12 shadow-xl">
+                <h3 class="text-3xl sm:text-4xl font-bold text-pink-700 dark:text-pink-400 mb-6 sm:mb-8">
+                    O que é Outubro Rosa
+                </h3>
+
+                <div class="space-y-6 text-gray-700 dark:text-gray-300 text-base sm:text-lg leading-relaxed">
+                    <p>
+                        Desde os anos 1990, o movimento internacional conhecido como <strong class="text-pink-600 dark:text-pink-400">Outubro Rosa</strong> ganhou força em todo mundo e é um símbolo da luta contra o câncer de mama e de alerta para a prevenção. A campanha se tornou uma das mais fortes no calendário anual de saúde, pois conforme o Instituto Nacional de Câncer (INCA), o câncer de mama é a principal causa global de incidência entre os cânceres no mundo, com <strong>11,7%</strong> do total de casos.
+                    </p>
+
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 sm:p-8 border-l-4 border-pink-500 shadow-md">
+                        <p class="text-gray-700 dark:text-gray-300">
+                            No Brasil, é o tipo de câncer mais frequente entre as mulheres, atrás apenas do câncer de pele, e também o que causa mais mortes. O número estimado de casos novos a cada ano do triênio <strong class="text-pink-600 dark:text-pink-400">2023-2025</strong> é de <strong class="text-pink-600 dark:text-pink-400">73.610</strong>, sendo que o estado de Minas Gerais deve abranger cerca de 10% destes diagnósticos, com 7.670 casos confirmados, como aponta o INCA.
+                        </p>
+                    </div>
+
+                    <p>
+                        O órgão ainda destaca que as taxas de incidência de câncer de mama estão aumentando rapidamente em razão do envelhecimento populacional, das mudanças no comportamento e do estilo de vida.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics Section -->
+        <section id="statistics" class="mb-16 sm:mb-24">
+            <h3 class="text-3xl sm:text-4xl font-bold text-center mb-10 sm:mb-12 text-gradient">
+                Dados Importantes
+            </h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 sm:p-8 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border-t-4 border-pink-500">
+                    <div class="text-4xl sm:text-5xl font-bold text-pink-600 dark:text-pink-400 mb-4">11,7%</div>
+                    <p class="text-gray-700 dark:text-gray-300 text-sm sm:text-base">
+                        Do total de casos de câncer no mundo
+                    </p>
+                </div>
+
+                <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 sm:p-8 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border-t-4 border-pink-600">
+                    <div class="text-4xl sm:text-5xl font-bold text-pink-600 dark:text-pink-400 mb-4">73.610</div>
+                    <p class="text-gray-700 dark:text-gray-300 text-sm sm:text-base">
+                        Casos estimados no Brasil (2023-2025)
+                    </p>
+                </div>
+
+                <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 sm:p-8 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border-t-4 border-pink-700 sm:col-span-2 lg:col-span-1">
+                    <div class="text-4xl sm:text-5xl font-bold text-pink-600 dark:text-pink-400 mb-4">50+</div>
+                    <p class="text-gray-700 dark:text-gray-300 text-sm sm:text-base">
+                        Anos - idade de maior incidência
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Prevention Section -->
+        <section id="prevention" class="mb-16 sm:mb-24">
+            <div class="bg-gradient-to-br from-pink-50 to-pink-100 dark:from-gray-800 dark:to-gray-700 rounded-3xl p-6 sm:p-12 shadow-xl">
+                <h3 class="text-3xl sm:text-4xl font-bold text-pink-700 dark:text-pink-400 mb-6 sm:mb-8">
+                    Fatores de Risco e Prevenção
+                </h3>
+
+                <div class="space-y-6 text-gray-700 dark:text-gray-300 text-base sm:text-lg leading-relaxed">
+                    <p>
+                        De acordo com Dr. Rogério de Araújo, médico oncologista e um dos fundadores do Grupo Luta Pela Vida em Uberlândia, o câncer de mama é mais frequente em mulheres após os 50 anos, entretanto, <em class="text-pink-600 dark:text-pink-400">"o diagnóstico em mulheres antes dos 40 anos apresenta prognóstico pior porque geralmente são tumores mais agressivos"</em>, pontua.
+                    </p>
+
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 sm:p-8 shadow-md">
+                        <h4 class="text-xl sm:text-2xl font-bold text-pink-600 dark:text-pink-400 mb-4">Fatores de Risco:</h4>
+                        <ul class="list-disc list-inside space-y-3 text-gray-700 dark:text-gray-300">
+                            <li>Exposição continuada ao estrogênio (primeira menstruação precoce)</li>
+                            <li>Menopausa tardia</li>
+                            <li>Uso de anticoncepcionais e/ou terapia de reposição hormonal</li>
+                            <li>Pouca ou nenhuma gravidez e ausência da amamentação</li>
+                            <li>Obesidade e sedentarismo</li>
+                            <li>Alimentação hipercalórica</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Diagnosis Section -->
+        <section id="diagnosis" class="mb-16 sm:mb-24">
+            <div class="bg-gradient-to-br from-pink-50 to-pink-100 dark:from-gray-800 dark:to-gray-700 rounded-3xl p-6 sm:p-12 shadow-xl">
+                <h3 class="text-3xl sm:text-4xl font-bold text-pink-700 dark:text-pink-400 mb-6 sm:mb-8">
+                    Diagnóstico e Exames
+                </h3>
+
+                <div class="space-y-6 text-gray-700 dark:text-gray-300 text-base sm:text-lg leading-relaxed">
+                    <p>
+                        Dr. Rogério explica que o principal exame para o diagnóstico do câncer de mama é a <strong class="text-pink-600 dark:text-pink-400">mamografia</strong>, indicada para mulheres de 50 a 79 anos, segundo preconizado pelo Ministério da Saúde.
+                    </p>
+
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 sm:p-8 border-l-4 border-pink-500 shadow-md">
+                        <p class="text-gray-700 dark:text-gray-300 italic">
+                            "Se houver história familiar positiva, indica-se ultrassom das mamas ou ressonância magnética antes dos 50 anos. O diagnóstico precoce propiciado pela mamografia implica em grande chance de cura para os tumores com menos de 2 cm"
+                        </p>
+                        <p class="text-pink-600 dark:text-pink-400 font-semibold mt-3">— Dr. Rogério de Araújo</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Warning Signs Section -->
+        <section id="signs" class="mb-16 sm:mb-24">
+            <h3 class="text-3xl sm:text-4xl font-bold text-center mb-10 sm:mb-12 text-gradient">
+                Sinais de Alerta
+            </h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                <div class="bg-gradient-to-br from-pink-500 to-pink-600 text-white rounded-2xl p-6 sm:p-8 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                    <div class="text-4xl sm:text-5xl mb-4">🔍</div>
+                    <h4 class="text-xl sm:text-2xl font-bold mb-3">Observe</h4>
+                    <p class="text-pink-50 text-sm sm:text-base">Caroço endurecido, fixo e geralmente indolor na mama</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-pink-600 to-pink-700 text-white rounded-2xl p-6 sm:p-8 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                    <div class="text-4xl sm:text-5xl mb-4">⚠️</div>
+                    <h4 class="text-xl sm:text-2xl font-bold mb-3">Atenção</h4>
+                    <p class="text-pink-50 text-sm sm:text-base">Alteração no bico do peito (mamilo)</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-pink-700 to-pink-800 text-white rounded-2xl p-6 sm:p-8 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                    <div class="text-4xl sm:text-5xl mb-4">🔴</div>
+                    <h4 class="text-xl sm:text-2xl font-bold mb-3">Verifique</h4>
+                    <p class="text-pink-50 text-sm sm:text-base">Pele da mama avermelhada ou retraída</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-pink-800 to-pink-900 text-white rounded-2xl p-6 sm:p-8 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                    <div class="text-4xl sm:text-5xl mb-4">👩‍⚕️</div>
+                    <h4 class="text-xl sm:text-2xl font-bold mb-3">Consulte</h4>
+                    <p class="text-pink-50 text-sm sm:text-base">Procure avaliação médica ao menor sinal de alteração</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Prevention Tips Section -->
+        <section id="tips" class="mb-16 sm:mb-24">
+            <div class="bg-gradient-to-br from-pink-50 to-pink-100 dark:from-gray-800 dark:to-gray-700 rounded-3xl p-6 sm:p-12 shadow-xl">
+                <h3 class="text-3xl sm:text-4xl font-bold text-pink-700 dark:text-pink-400 mb-6 sm:mb-8">
+                    Como Reduzir os Riscos
+                </h3>
+
+                <div class="space-y-6">
+                    <p class="text-gray-700 dark:text-gray-300 text-base sm:text-lg leading-relaxed">
+                        Para reduzir os riscos de aparecimento do câncer de mama é fundamental manter um estilo de vida o mais saudável possível:
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                        <div class="flex items-start space-x-4 bg-white dark:bg-gray-800 rounded-xl p-4 sm:p-6 shadow-md">
+                            <div class="text-3xl sm:text-4xl">🏃‍♀️</div>
+                            <div>
+                                <h5 class="font-bold text-pink-600 dark:text-pink-400 mb-2 text-base sm:text-lg">Atividade Física</h5>
+                                <p class="text-gray-700 dark:text-gray-300 text-sm sm:text-base">Prática de 300 minutos por semana</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4 bg-white dark:bg-gray-800 rounded-xl p-4 sm:p-6 shadow-md">
+                            <div class="text-3xl sm:text-4xl">🥗</div>
+                            <div>
+                                <h5 class="font-bold text-pink-600 dark:text-pink-400 mb-2 text-base sm:text-lg">Dieta Equilibrada</h5>
+                                <p class="text-gray-700 dark:text-gray-300 text-sm sm:text-base">Alimentação saudável e balanceada</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4 bg-white dark:bg-gray-800 rounded-xl p-4 sm:p-6 shadow-md">
+                            <div class="text-3xl sm:text-4xl">🚭</div>
+                            <div>
+                                <h5 class="font-bold text-pink-600 dark:text-pink-400 mb-2 text-base sm:text-lg">Não Fumar</h5>
+                                <p class="text-gray-700 dark:text-gray-300 text-sm sm:text-base">Evitar o uso de cigarro</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4 bg-white dark:bg-gray-800 rounded-xl p-4 sm:p-6 shadow-md">
+                            <div class="text-3xl sm:text-4xl">🍷</div>
+                            <div>
+                                <h5 class="font-bold text-pink-600 dark:text-pink-400 mb-2 text-base sm:text-lg">Moderar Álcool</h5>
+                                <p class="text-gray-700 dark:text-gray-300 text-sm sm:text-base">Não abusar de bebidas alcoólicas</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section id="cta" class="text-center">
+            <div class="gradient-pink rounded-3xl p-8 sm:p-16 shadow-2xl">
+                <h3 class="text-3xl sm:text-4xl font-bold text-white mb-6">
+                    Lembre-se: Todo Detalhe Importa!
+                </h3>
+                <p class="text-lg sm:text-xl text-pink-50 mb-8 max-w-3xl mx-auto">
+                    O autocuidado é extremamente relevante, mas não substitui os exames clínicos. Ao menor sinal de qualquer alteração nas mamas, procure avaliação médica.
+                </p>
+                <div class="inline-block bg-white text-pink-600 font-bold py-4 px-8 rounded-full text-base sm:text-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300">
+                    ❤️ Cuide-se e Previna-se
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-50 dark:bg-gray-800 mt-20 py-12 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="mb-6">
+                <svg class="w-16 h-16 mx-auto" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 10 C30 10 20 20 20 35 C20 50 30 60 40 70 L50 80 L60 70 C70 60 80 50 80 35 C80 20 70 10 50 10 Z"
+                          fill="#ec4899" stroke="#db2777" stroke-width="2"/>
+                    <path d="M35 70 L30 95 L40 85 L50 90 L45 70" fill="#f472b6" stroke="#db2777" stroke-width="1"/>
+                    <path d="M65 70 L70 95 L60 85 L50 90 L55 70" fill="#f472b6" stroke="#db2777" stroke-width="1"/>
+                </svg>
+            </div>
+            <p class="text-gray-600 dark:text-gray-400 mb-4 text-sm sm:text-base">
+                Outubro Rosa - Campanha de Conscientização sobre o Câncer de Mama
+            </p>
+            <p class="text-gray-500 dark:text-gray-500 text-xs sm:text-sm">
+                Informações baseadas em dados do Instituto Nacional de Câncer (INCA) e orientações médicas especializadas
+            </p>
+            <p class="text-pink-600 dark:text-pink-400 font-semibold mt-6 text-sm sm:text-base">
+                Juntos na luta contra o câncer de mama 💪
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Dark mode support
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (event.matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+
+</body>
+
+</html>
